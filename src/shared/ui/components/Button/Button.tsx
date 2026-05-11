@@ -7,32 +7,21 @@ import type {
 } from 'react-native';
 
 import { Text } from '../../primitives/Text';
+import {
+  buttonCompoundVariants,
+  buttonVariants,
+  type ButtonSize,
+  type ButtonVariant,
+} from '../../variants/button';
 
-import { useTheme } from '@/shared/theme';
+import {
+  getAdaptiveTouchTarget,
+  resolveResponsiveValue,
+  responsiveSpacing,
+  useResponsiveMetrics,
+  useTheme,
+} from '@/shared/theme';
 import { cn } from '@/shared/utils/cn';
-
-const sizeClasses = {
-  lg: 'px-xl py-lg',
-  md: 'px-lg py-md',
-  sm: 'px-md py-sm',
-} as const;
-
-const variantClasses = {
-  danger: 'bg-danger border border-danger',
-  ghost: 'bg-transparent border border-transparent',
-  primary: 'bg-accent border border-accent',
-  secondary: 'bg-surface border border-border',
-} as const;
-
-const textColorByVariant = {
-  danger: 'accentForeground',
-  ghost: 'accent',
-  primary: 'accentForeground',
-  secondary: 'primary',
-} as const;
-
-type ButtonSize = keyof typeof sizeClasses;
-type ButtonVariant = keyof typeof variantClasses;
 
 export type ButtonProps = Omit<PressableProps, 'children'> & {
   children: React.ReactNode;
@@ -67,8 +56,15 @@ export function Button({
   ...props
 }: ButtonProps) {
   const { theme } = useTheme();
+  const metrics = useResponsiveMetrics();
   const isDisabled = disabled || loading;
-  const textColor = textColorByVariant[variant];
+  const variantConfig = buttonVariants.variant[variant];
+  const sizeConfig = buttonVariants.size[size];
+  const state = loading ? 'loading' : isDisabled ? 'disabled' : 'enabled';
+  const textColor = variantConfig.textColor;
+  const fullWidthClass = buttonCompoundVariants.find(
+    (compoundVariant) => compoundVariant.fullWidth === fullWidth,
+  )?.className;
 
   return (
     <Pressable
@@ -79,14 +75,27 @@ export function Button({
       }
       className={cn(
         'items-center justify-center rounded-pill',
-        sizeClasses[size],
-        variantClasses[variant],
-        fullWidth && 'w-full',
-        isDisabled && 'opacity-60',
+        variantConfig.className,
+        buttonVariants.state[state],
+        fullWidthClass,
         className,
       )}
       disabled={isDisabled}
-      style={(state) => resolveStyle(style, state)}
+      style={(pressableState) => [
+        {
+          minHeight:
+            getAdaptiveTouchTarget('sm', metrics) + sizeConfig.minHeightOffset,
+          paddingHorizontal: responsiveSpacing(
+            resolveResponsiveValue(sizeConfig.paddingX, metrics) ?? 'lg',
+            metrics,
+          ),
+          paddingVertical: responsiveSpacing(
+            resolveResponsiveValue(sizeConfig.paddingY, metrics) ?? 'sm',
+            metrics,
+          ),
+        },
+        resolveStyle(style, pressableState),
+      ]}
       {...props}
     >
       {loading ? (
@@ -98,7 +107,11 @@ export function Button({
           }
         />
       ) : typeof children === 'string' || typeof children === 'number' ? (
-        <Text className={textClassName} color={textColor} variant="button">
+        <Text
+          className={textClassName}
+          color={textColor}
+          variant={sizeConfig.textVariant}
+        >
           {children}
         </Text>
       ) : (

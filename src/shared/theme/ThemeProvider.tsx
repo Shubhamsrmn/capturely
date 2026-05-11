@@ -9,6 +9,8 @@ import {
 } from 'react';
 import { useColorScheme, View } from 'react-native';
 
+import { useAccessibilityPreferences } from '@/shared/hooks';
+
 import { createThemeVariables } from './tokens/colors';
 import { darkTheme } from './themes/dark';
 import { lightTheme } from './themes/light';
@@ -18,6 +20,7 @@ export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: PropsWithChildren) {
   const systemColorScheme = useColorScheme();
+  const accessibility = useAccessibilityPreferences();
   const [mode, setMode] = useState<ThemeMode>('system');
 
   const resolvedMode: ResolvedThemeMode =
@@ -40,6 +43,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
 
   const value = useMemo<ThemeContextValue>(
     () => ({
+      accessibility,
       isDark: resolvedMode === 'dark',
       mode,
       resolvedMode,
@@ -47,7 +51,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
       theme,
       toggleMode,
     }),
-    [mode, resolvedMode, theme, toggleMode],
+    [accessibility, mode, resolvedMode, theme, toggleMode],
   );
 
   return (

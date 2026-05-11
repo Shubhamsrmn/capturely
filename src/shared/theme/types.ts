@@ -14,6 +14,9 @@ export type AppTheme = {
 };
 
 export type ThemeContextValue = {
+  accessibility: {
+    isReduceMotionEnabled: boolean;
+  };
   isDark: boolean;
   mode: ThemeMode;
   resolvedMode: ResolvedThemeMode;

@@ -1,3 +1,13 @@
+import { PixelRatio } from 'react-native';
+import type { TextStyle } from 'react-native';
+
+import {
+  clamp,
+  getResponsiveMetrics,
+  moderateScale,
+  type ResponsiveMetrics,
+} from '../responsive';
+
 export const fontFamilies = {
   regular: 'Inter-Regular',
   medium: 'Inter-Medium',
@@ -58,14 +68,84 @@ export const typography = {
 export type TextVariant = keyof typeof typography;
 
 export const textVariantClasses: Record<TextVariant, string> = {
-  display: 'text-display font-bold',
-  h1: 'text-h1 font-bold',
-  h2: 'text-h2 font-semibold',
-  h3: 'text-h3 font-semibold',
-  body: 'text-body font-regular',
-  bodySmall: 'text-bodySmall font-regular',
-  caption: 'text-caption font-medium',
-  button: 'text-button font-semibold',
+  display: 'font-bold',
+  h1: 'font-bold',
+  h2: 'font-semibold',
+  h3: 'font-semibold',
+  body: 'font-regular',
+  bodySmall: 'font-regular',
+  caption: 'font-medium',
+  button: 'font-semibold',
 };
 
 export type FontFamilyToken = keyof typeof fontFamilies;
+
+export const maxFontMultipliers: Record<TextVariant, number> = {
+  body: 1.7,
+  bodySmall: 1.8,
+  button: 1.35,
+  caption: 1.9,
+  display: 1.25,
+  h1: 1.3,
+  h2: 1.4,
+  h3: 1.45,
+};
+
+const fontSizeClamp: Record<TextVariant, { max: number; min: number }> = {
+  body: { max: 19, min: 15 },
+  bodySmall: { max: 17, min: 13 },
+  button: { max: 17, min: 14 },
+  caption: { max: 14, min: 11 },
+  display: { max: 48, min: 34 },
+  h1: { max: 40, min: 28 },
+  h2: { max: 30, min: 22 },
+  h3: { max: 24, min: 18 },
+};
+
+type ResponsiveFontOptions = {
+  factor?: number;
+  max?: number;
+  metrics?: Partial<ResponsiveMetrics>;
+  min?: number;
+  variant?: TextVariant;
+};
+
+export function responsiveFont(
+  sizeOrVariant: number | TextVariant,
+  options: ResponsiveFontOptions = {},
+) {
+  const variant =
+    typeof sizeOrVariant === 'string' ? sizeOrVariant : options.variant;
+  const baseSize =
+    typeof sizeOrVariant === 'string'
+      ? typography[sizeOrVariant].fontSize
+      : sizeOrVariant;
+  const range = variant ? fontSizeClamp[variant] : undefined;
+  const metrics = getResponsiveMetrics(options.metrics);
+  const scaled =
+    moderateScale(baseSize, options.factor ?? 0.32, metrics) *
+    metrics.typeScale;
+
+  return PixelRatio.roundToNearestPixel(
+    clamp(
+      scaled,
+      options.min ?? range?.min ?? baseSize,
+      options.max ?? range?.max ?? scaled,
+    ),
+  );
+}
+
+export function resolveTypography(
+  variant: TextVariant,
+  metrics?: Partial<ResponsiveMetrics>,
+): Pick<TextStyle, 'fontFamily' | 'fontSize' | 'lineHeight'> {
+  const token = typography[variant];
+  const fontSize = responsiveFont(variant, { metrics });
+  const lineHeightRatio = token.lineHeight / token.fontSize;
+
+  return {
+    fontFamily: token.fontFamily,
+    fontSize,
+    lineHeight: PixelRatio.roundToNearestPixel(fontSize * lineHeightRatio),
+  };
+}

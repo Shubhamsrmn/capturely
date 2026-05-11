@@ -2,7 +2,12 @@ import type { TextProps as RNTextProps } from 'react-native';
 import { Text as RNText } from 'react-native';
 
 import type { FontFamilyToken, TextVariant, ThemeColorName } from '@/shared/theme';
-import { textVariantClasses } from '@/shared/theme';
+import {
+  maxFontMultipliers,
+  resolveTypography,
+  textVariantClasses,
+  useResponsiveMetrics,
+} from '@/shared/theme';
 import { cn } from '@/shared/utils/cn';
 
 const alignClasses = {
@@ -32,12 +37,18 @@ export function Text({
   align,
   className,
   color = 'primary',
+  maxFontSizeMultiplier,
+  style,
   variant = 'body',
   weight,
   ...props
 }: TextProps) {
+  const metrics = useResponsiveMetrics();
+  const typographyStyle = resolveTypography(variant, metrics);
+
   return (
     <RNText
+      maxFontSizeMultiplier={maxFontSizeMultiplier ?? maxFontMultipliers[variant]}
       className={cn(
         textVariantClasses[variant],
         `text-${color}`,
@@ -45,6 +56,7 @@ export function Text({
         weight && weightClasses[weight],
         className,
       )}
+      style={[typographyStyle, style]}
       {...props}
     />
   );

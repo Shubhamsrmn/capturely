@@ -25,6 +25,13 @@ module.exports = {
     },
   ],
   theme: {
+    screens: {
+      smallPhone: '0px',
+      phone: '360px',
+      largePhone: '390px',
+      tablet: '768px',
+      largeTablet: '1024px',
+    },
     extend: {
       colors: {
         background: 'rgb(var(--color-background) / <alpha-value>)',

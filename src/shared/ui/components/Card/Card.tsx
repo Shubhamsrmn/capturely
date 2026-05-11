@@ -1,60 +1,30 @@
 import { Box } from '../../primitives/Box';
 import type { BoxProps } from '../../primitives/Box';
+import { cardVariants, type CardVariant } from '../../variants/card';
 
-import type { RadiusToken, SpacingToken } from '@/shared/theme';
-
-type CardVariant = 'default' | 'elevated' | 'outline';
-
-const variantTokens: Record<
-  CardVariant,
-  {
-    bg: 'card' | 'surface' | 'surfaceElevated';
-    border: boolean;
-    borderColor: 'border';
-    shadow: 'md' | 'none' | 'sm';
-  }
-> = {
-  default: {
-    bg: 'card',
-    border: true,
-    borderColor: 'border',
-    shadow: 'sm',
-  },
-  elevated: {
-    bg: 'surfaceElevated',
-    border: true,
-    borderColor: 'border',
-    shadow: 'md',
-  },
-  outline: {
-    bg: 'surface',
-    border: true,
-    borderColor: 'border',
-    shadow: 'none',
-  },
-};
+import type { RadiusToken, ResponsiveValue, SpacingToken } from '@/shared/theme';
 
 export type CardProps = BoxProps & {
-  padding?: SpacingToken;
+  padding?: ResponsiveValue<SpacingToken>;
   radius?: RadiusToken;
   variant?: CardVariant;
 };
 
 export function Card({
-  padding = 'lg',
-  radius = 'xl',
+  padding,
+  radius,
   variant = 'default',
   ...props
 }: CardProps) {
-  const tokens = variantTokens[variant];
+  const tokens = cardVariants[variant];
 
   return (
     <Box
       bg={tokens.bg}
       border={tokens.border}
       borderColor={tokens.borderColor}
-      p={padding}
-      rounded={radius}
+      p={padding ?? tokens.padding}
+      rounded={radius ?? tokens.radius}
       shadow={tokens.shadow}
       {...props}
     />

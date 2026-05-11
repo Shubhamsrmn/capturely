@@ -3,8 +3,17 @@ import { TextInput, View } from 'react-native';
 import type { StyleProp, TextInputProps, TextStyle } from 'react-native';
 
 import { Text } from '../../primitives/Text';
+import { inputVariants } from '../../variants/input';
 
-import { useTheme } from '@/shared/theme';
+import {
+  getAdaptiveTouchTarget,
+  maxFontMultipliers,
+  resolveResponsiveValue,
+  resolveTypography,
+  responsiveSpacing,
+  useResponsiveMetrics,
+  useTheme,
+} from '@/shared/theme';
 import { cn } from '@/shared/utils/cn';
 
 export type InputProps = TextInputProps & {
@@ -31,8 +40,11 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
   ref,
 ) {
   const { theme } = useTheme();
+  const metrics = useResponsiveMetrics();
   const message = error ?? helperText;
   const hasError = Boolean(error);
+  const sizeConfig = inputVariants.size.md;
+  const typographyStyle = resolveTypography('body', metrics);
 
   return (
     <View className={cn('w-full', containerClassName)}>
@@ -48,14 +60,27 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
         placeholderTextColor={placeholderTextColor ?? theme.colors.tertiary}
         ref={ref}
         selectionColor={theme.colors.accent}
+        maxFontSizeMultiplier={maxFontMultipliers.body}
         style={[
+          typographyStyle,
+          {
+            minHeight: multiline ? getAdaptiveTouchTarget('lg', metrics) * 2 : getAdaptiveTouchTarget('md', metrics),
+            paddingHorizontal: responsiveSpacing(
+              resolveResponsiveValue(sizeConfig.paddingX, metrics) ?? 'md',
+              metrics,
+            ),
+            paddingVertical: responsiveSpacing(
+              resolveResponsiveValue(sizeConfig.paddingY, metrics) ?? 'sm',
+              metrics,
+            ),
+          },
           multiline ? ({ textAlignVertical: 'top' } as TextStyle) : undefined,
           style,
         ] as StyleProp<TextStyle>}
         className={cn(
-          'w-full rounded-lg border bg-input px-md py-sm text-body font-regular text-primary',
-          hasError ? 'border-danger' : 'border-inputBorder',
-          !editable && 'opacity-60',
+          'w-full rounded-lg border bg-input text-primary',
+          hasError ? inputVariants.state.error : inputVariants.state.enabled,
+          !editable && inputVariants.state.disabled,
           inputClassName,
         )}
         {...props}

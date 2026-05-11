@@ -2,6 +2,8 @@ export * from './AppBootstrap';
 export * from './ThemeProvider';
 export * from './themes/dark';
 export * from './themes/light';
+export * from './responsive';
+export * from './tokens/breakpoints';
 export * from './tokens/colors';
 export * from './tokens/radius';
 export * from './tokens/shadows';
