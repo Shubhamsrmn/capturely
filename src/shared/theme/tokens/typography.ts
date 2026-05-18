@@ -1,5 +1,5 @@
-import { PixelRatio } from 'react-native';
 import type { TextStyle } from 'react-native';
+import { PixelRatio } from 'react-native';
 
 import {
   clamp,
@@ -140,7 +140,7 @@ export function resolveTypography(
   metrics?: Partial<ResponsiveMetrics>,
 ): Pick<TextStyle, 'fontFamily' | 'fontSize' | 'lineHeight'> {
   const token = typography[variant];
-  const fontSize = responsiveFont(variant, { metrics });
+  const fontSize = responsiveFont(variant, metrics ? { metrics } : undefined);
   const lineHeightRatio = token.lineHeight / token.fontSize;
 
   return {

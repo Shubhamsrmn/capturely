@@ -1,79 +1,53 @@
-import {
-  PropsWithChildren,
-  createContext,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import type { PropsWithChildren } from 'react';
+import { createContext, useEffect, useMemo } from 'react';
 
-import {
-  clearStoredAuthSession,
-  getStoredAuthSession,
-  storeAuthSession,
-} from './auth-session-service';
-import { AuthContextValue, AuthSession, SignInCredentials } from '../types/auth';
+import { useAuthStore } from '../state/auth-store';
+import type { AuthContextValue } from '../types/auth';
 
 export const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: PropsWithChildren) {
-  const [session, setSession] = useState<AuthSession | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const hydrate = useAuthStore((state) => state.hydrate);
+  const continueAsGuest = useAuthStore((state) => state.startGuestSession);
+  const error = useAuthStore((state) => state.error);
+  const session = useAuthStore((state) => state.session);
+  const signIn = useAuthStore((state) => state.signIn);
+  const signInWithApple = useAuthStore((state) => state.signInWithApple);
+  const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
+  const signOut = useAuthStore((state) => state.signOut);
+  const signUp = useAuthStore((state) => state.signUp);
+  const status = useAuthStore((state) => state.status);
 
   useEffect(() => {
-    let isMounted = true;
-
-    async function restoreSession() {
-      try {
-        const storedSession = await getStoredAuthSession();
-
-        if (isMounted) {
-          setSession(storedSession);
-        }
-      } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    restoreSession();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  const signIn = useCallback(async (credentials: SignInCredentials) => {
-    const nextSession: AuthSession = {
-      accessToken: 'development-access-token',
-      refreshToken: 'development-refresh-token',
-      user: {
-        email: credentials.email,
-        id: 'development-user',
-        roles: ['user'],
-      },
-    };
-
-    await storeAuthSession(nextSession);
-    setSession(nextSession);
-  }, []);
-
-  const signOut = useCallback(async () => {
-    await clearStoredAuthSession();
-    setSession(null);
-  }, []);
+    void hydrate();
+  }, [hydrate]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
-      isAuthenticated: Boolean(session),
-      isLoading,
+      continueAsGuest,
+      error,
+      isAuthenticated: status === 'authenticated',
+      isGuest: status === 'guest',
+      isLoading: status === 'idle' || status === 'hydrating',
       session,
       signIn,
+      signInWithApple,
+      signInWithGoogle,
       signOut,
+      signUp,
       user: session?.user ?? null,
     }),
-    [isLoading, session, signIn, signOut],
+    [
+      continueAsGuest,
+      error,
+      session,
+      signIn,
+      signInWithApple,
+      signInWithGoogle,
+      signOut,
+      signUp,
+      status,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -1,6 +1,6 @@
 import type { ThemeMode } from '@/shared/theme';
 import { useTheme } from '@/shared/theme';
-import { Card, Screen, Stack, Text, Button } from '@/shared/ui';
+import { Button, Card, Screen, Stack, Text } from '@/shared/ui';
 
 const themeOptions: ThemeMode[] = ['light', 'dark', 'system'];
 

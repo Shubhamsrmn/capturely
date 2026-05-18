@@ -1,62 +1,134 @@
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
+import { Controller, useForm } from 'react-hook-form';
 import { Pressable } from 'react-native';
-import { useState } from 'react';
 
-import { useAuth } from '@/features/auth/hooks/useAuth';
-import { Button, Card, Input, Screen, Stack, Text } from '@/shared/ui';
+import { Button, Input, Stack, Text } from '@/shared/ui';
+
+import { AuthErrorMessage } from '../components/AuthErrorMessage';
+import { AuthFormShell } from '../components/AuthFormShell';
+import { SocialAuthButtons } from '../components/SocialAuthButtons';
+import { useAuth } from '../hooks/useAuth';
+import { SignUpCredentialsSchema } from '../schemas/auth-schemas';
+import type { SignUpCredentials } from '../types/auth';
 
 export function RegisterScreen() {
-  const { signIn } = useAuth();
-  const [email, setEmail] = useState('new-user@capturely.app');
-  const [password, setPassword] = useState('');
+  const { error, signUp } = useAuth();
+  const {
+    control,
+    formState: { errors, isSubmitting },
+    handleSubmit,
+    setError,
+  } = useForm<SignUpCredentials>({
+    defaultValues: {
+      displayName: '',
+      email: '',
+      password: '',
+    },
+  });
+
+  async function onSubmit(values: SignUpCredentials) {
+    const parsed = SignUpCredentialsSchema.safeParse(values);
+
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const field = issue.path[0];
+
+        if (
+          field === 'displayName' ||
+          field === 'email' ||
+          field === 'password'
+        ) {
+          setError(field, { message: issue.message });
+        }
+      }
+
+      return;
+    }
+
+    try {
+      await signUp(parsed.data);
+      router.replace('/(app)/(tabs)');
+    } catch (authError) {
+      setError('root', {
+        message:
+          authError instanceof Error
+            ? authError.message
+            : 'Unable to create your account. Try again.',
+      });
+    }
+  }
 
   return (
-    <Screen scroll>
-      <Stack className="flex-1" justify="center" space="2xl">
-        <Stack space="xs">
-          <Text variant="display">Create account</Text>
-          <Text color="secondary">
-            This screen now uses the shared tokens, typography, and form
-            primitives without touching auth behavior.
-          </Text>
-        </Stack>
-
-        <Card variant="elevated">
-          <Stack space="lg">
-            <Input
-              autoCapitalize="none"
-              autoCorrect={false}
-              keyboardType="email-address"
-              label="Email"
-              onChangeText={setEmail}
-              placeholder="you@capturely.app"
-              value={email}
-            />
-            <Input
-              label="Password"
-              onChangeText={setPassword}
-              placeholder="Choose a password"
-              secureTextEntry
-              value={password}
-              helperText="The provider still creates a local development session."
-            />
-            <Button
-              disabled={!email.trim()}
-              onPress={() => signIn({ email, password })}
-            >
-              Create account
-            </Button>
-          </Stack>
-        </Card>
-
+    <AuthFormShell
+      title="Create account"
+      subtitle="Start with an email account or use a provider you can link later."
+      footer={
         <Link asChild href="/(auth)/login">
-          <Pressable>
+          <Pressable accessibilityRole="link">
             <Text align="center" color="accent" variant="bodySmall">
               Already have an account?
             </Text>
           </Pressable>
         </Link>
+      }
+    >
+      <Stack space="lg">
+        <Controller
+          control={control}
+          name="displayName"
+          render={({ field: { onChange, value } }) => (
+            <Input
+              autoComplete="name"
+              label="Name"
+              onChangeText={onChange}
+              placeholder="Your name"
+              textContentType="name"
+              value={value}
+              error={errors.displayName?.message}
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name="email"
+          render={({ field: { onChange, value } }) => (
+            <Input
+              autoCapitalize="none"
+              autoComplete="email"
+              autoCorrect={false}
+              keyboardType="email-address"
+              label="Email"
+              onChangeText={onChange}
+              placeholder="you@example.com"
+              textContentType="emailAddress"
+              value={value}
+              error={errors.email?.message}
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name="password"
+          render={({ field: { onChange, value } }) => (
+            <Input
+              autoComplete="new-password"
+              label="Password"
+              onChangeText={onChange}
+              placeholder="At least 8 characters"
+              secureTextEntry
+              textContentType="newPassword"
+              value={value}
+              error={errors.password?.message}
+            />
+          )}
+        />
+        <AuthErrorMessage message={errors.root?.message ?? error} />
+        <Button loading={isSubmitting} onPress={handleSubmit(onSubmit)}>
+          Create account
+        </Button>
       </Stack>
-    </Screen>
+
+      <SocialAuthButtons />
+    </AuthFormShell>
   );
 }

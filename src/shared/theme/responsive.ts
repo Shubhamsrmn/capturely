@@ -1,8 +1,8 @@
 import { Dimensions, PixelRatio, useWindowDimensions } from 'react-native';
 
 import {
-  breakpoints,
   type BreakpointName,
+  breakpoints,
   type DeviceType,
   type Orientation,
   type ResponsiveValue,
@@ -64,14 +64,17 @@ export function getBreakpoint(width: number): BreakpointName {
   return getScreenCategory(width);
 }
 
-export function getResponsiveMetrics(input: MetricInput = {}): ResponsiveMetrics {
+export function getResponsiveMetrics(
+  input: MetricInput = {},
+): ResponsiveMetrics {
   const window = Dimensions.get('window');
   const width = input.width ?? window.width;
   const height = input.height ?? window.height;
   const shortDimension = Math.min(width, height);
   const longDimension = Math.max(width, height);
   const orientation: Orientation = width > height ? 'landscape' : 'portrait';
-  const isTablet = shortDimension >= 600 || (shortDimension >= 500 && longDimension >= 900);
+  const isTablet =
+    shortDimension >= 600 || (shortDimension >= 500 && longDimension >= 900);
   const screenCategory = getScreenCategory(isTablet ? width : shortDimension);
   const pixelRatio = input.pixelRatio ?? PixelRatio.get();
   const fontScale = input.fontScale ?? PixelRatio.getFontScale();
@@ -171,7 +174,10 @@ function getTypeScale(metrics: MetricInput) {
     return 1.14;
   }
 
-  if (shortDimension >= 600 || (shortDimension >= 500 && longDimension >= 900)) {
+  if (
+    shortDimension >= 600 ||
+    (shortDimension >= 500 && longDimension >= 900)
+  ) {
     return 1.08;
   }
 
@@ -200,7 +206,10 @@ function getSpacingScale(metrics: MetricInput) {
     return 1.35;
   }
 
-  if (shortDimension >= 600 || (shortDimension >= 500 && longDimension >= 900)) {
+  if (
+    shortDimension >= 600 ||
+    (shortDimension >= 500 && longDimension >= 900)
+  ) {
     return 1.22;
   }
 
@@ -230,7 +239,9 @@ export function getAdaptiveTouchTarget(
   metrics: MetricInput = {},
 ) {
   const responsiveMetrics = getResponsiveMetrics(metrics);
-  const base = responsiveMetrics.isTablet ? TABLET_TOUCH_TARGET : MIN_TOUCH_TARGET;
+  const base = responsiveMetrics.isTablet
+    ? TABLET_TOUCH_TARGET
+    : MIN_TOUCH_TARGET;
   const sizeOffset = size === 'sm' ? 0 : size === 'lg' ? 8 : 4;
 
   return PixelRatio.roundToNearestPixel(base + sizeOffset);

@@ -1,18 +1,18 @@
 import { Redirect, Stack } from 'expo-router';
 
-import { AuthLoadingScreen } from '@/features/auth/components/AuthLoadingScreen';
-import { useAuth } from '@/features/auth/hooks/useAuth';
+import { AuthLoadingScreen, useAuth } from '@/features/auth';
 import { useTheme } from '@/shared/theme';
+export { RouteErrorBoundary as ErrorBoundary } from '@/shared/ui';
 
 export default function AuthLayout() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isLoading, session } = useAuth();
   const { theme } = useTheme();
 
   if (isLoading) {
     return <AuthLoadingScreen />;
   }
 
-  if (isAuthenticated) {
+  if (session) {
     return <Redirect href="/(app)/(tabs)" />;
   }
 
@@ -23,6 +23,7 @@ export default function AuthLayout() {
         headerShown: false,
       }}
     >
+      <Stack.Screen name="onboarding" />
       <Stack.Screen name="login" />
       <Stack.Screen name="register" />
     </Stack>

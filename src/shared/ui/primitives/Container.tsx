@@ -1,15 +1,15 @@
 import type { PropsWithChildren } from 'react';
 import type { ViewStyle } from 'react-native';
 
-import { Box } from './Box';
-import type { BoxProps } from './Box';
-
 import type { ResponsiveValue, SpacingToken } from '@/shared/theme';
 import {
   layout,
   resolveResponsiveValue,
   useResponsiveMetrics,
 } from '@/shared/theme';
+
+import type { BoxProps } from './Box';
+import { Box } from './Box';
 
 type ContainerWidth = 'none' | 'readable' | 'screen' | number;
 

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "209383161083",
+    "project_id": "capturely-e0a3f",
+    "storage_bucket": "capturely-e0a3f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:209383161083:android:cfa49c034456daea03445e",
+        "android_client_info": {
+          "package_name": "online.shubhamsrmn.capturely"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "209383161083-cqe5ql2vfl3l8hjghsu76bn7qe00uh0d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCY6BX5-EZvqFdiTwvwar0B4EqPjlPfolQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "209383161083-cqe5ql2vfl3l8hjghsu76bn7qe00uh0d.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

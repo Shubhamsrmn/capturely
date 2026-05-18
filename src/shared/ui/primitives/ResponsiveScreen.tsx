@@ -4,11 +4,15 @@ import { ScrollView, View } from 'react-native';
 import type { Edge } from 'react-native-safe-area-context';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Container } from './Container';
-import type { ContainerProps } from './Container';
-
-import type { ResponsiveValue, SpacingToken, ThemeColorName } from '@/shared/theme';
+import type {
+  ResponsiveValue,
+  SpacingToken,
+  ThemeColorName,
+} from '@/shared/theme';
 import { cn } from '@/shared/utils/cn';
+
+import type { ContainerProps } from './Container';
+import { Container } from './Container';
 
 export type ResponsiveScreenProps = PropsWithChildren<{
   background?: ThemeColorName;
@@ -43,22 +47,24 @@ export function ResponsiveScreen({
   const containerClasses = cn('flex-1', `bg-${background}`, className);
   const contentStyle: ViewStyle = scroll ? { flexGrow: 1 } : { flex: 1 };
 
-  const content = (
-    <Container
-      centered={centered}
-      className={contentClassName}
-      flex={scroll ? undefined : 1}
-      maxWidth={maxWidth}
-      paddingX={paddingX}
-      py={paddingY}
-      style={contentStyle}
-    >
-      {children}
-    </Container>
-  );
+  const containerProps = {
+    centered,
+    py: paddingY,
+    style: contentStyle,
+    ...(contentClassName ? { className: contentClassName } : {}),
+    ...(maxWidth ? { maxWidth } : {}),
+    ...(paddingX ? { paddingX } : {}),
+    ...(scroll ? {} : { flex: 1 as const }),
+  };
+
+  const content = <Container {...containerProps}>{children}</Container>;
 
   return (
-    <SafeAreaView className={`bg-${background}`} edges={edges} style={{ flex: 1 }}>
+    <SafeAreaView
+      className={`bg-${background}`}
+      edges={edges}
+      style={{ flex: 1 }}
+    >
       {scroll ? (
         <ScrollView
           className={containerClasses}

@@ -1,62 +1,114 @@
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
+import { Controller, useForm } from 'react-hook-form';
 import { Pressable } from 'react-native';
-import { useState } from 'react';
 
-import { useAuth } from '@/features/auth/hooks/useAuth';
-import { Button, Card, Input, Screen, Stack, Text } from '@/shared/ui';
+import { Button, Input, Stack, Text } from '@/shared/ui';
+
+import { AuthErrorMessage } from '../components/AuthErrorMessage';
+import { AuthFormShell } from '../components/AuthFormShell';
+import { SocialAuthButtons } from '../components/SocialAuthButtons';
+import { useAuth } from '../hooks/useAuth';
+import { SignInCredentialsSchema } from '../schemas/auth-schemas';
+import type { SignInCredentials } from '../types/auth';
 
 export function LoginScreen() {
-  const { signIn } = useAuth();
-  const [email, setEmail] = useState('user@capturely.app');
-  const [password, setPassword] = useState('');
+  const { error, signIn } = useAuth();
+  const {
+    control,
+    formState: { errors, isSubmitting },
+    handleSubmit,
+    setError,
+  } = useForm<SignInCredentials>({
+    defaultValues: {
+      email: '',
+      password: '',
+    },
+  });
+
+  async function onSubmit(values: SignInCredentials) {
+    const parsed = SignInCredentialsSchema.safeParse(values);
+
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const field = issue.path[0];
+
+        if (field === 'email' || field === 'password') {
+          setError(field, { message: issue.message });
+        }
+      }
+
+      return;
+    }
+
+    try {
+      await signIn(parsed.data);
+      router.replace('/(app)/(tabs)');
+    } catch (authError) {
+      setError('root', {
+        message:
+          authError instanceof Error
+            ? authError.message
+            : 'Unable to sign in. Try again.',
+      });
+    }
+  }
 
   return (
-    <Screen scroll>
-      <Stack className="flex-1" justify="center" space="2xl">
-        <Stack space="xs">
-          <Text variant="display">Welcome back</Text>
-          <Text color="secondary">
-            Sign in with the existing auth flow, now sitting on the shared UI
-            system.
-          </Text>
-        </Stack>
-
-        <Card variant="elevated">
-          <Stack space="lg">
-            <Input
-              autoCapitalize="none"
-              autoCorrect={false}
-              keyboardType="email-address"
-              label="Email"
-              onChangeText={setEmail}
-              placeholder="you@capturely.app"
-              value={email}
-            />
-            <Input
-              label="Password"
-              onChangeText={setPassword}
-              placeholder="••••••••"
-              secureTextEntry
-              value={password}
-              helperText="The current development auth provider still resolves locally."
-            />
-            <Button
-              disabled={!email.trim()}
-              onPress={() => signIn({ email, password })}
-            >
-              Sign in
-            </Button>
-          </Stack>
-        </Card>
-
+    <AuthFormShell
+      title="Welcome back"
+      subtitle="Sign in to sync your Capturely workspace across devices."
+      footer={
         <Link asChild href="/(auth)/register">
-          <Pressable>
+          <Pressable accessibilityRole="link">
             <Text align="center" color="accent" variant="bodySmall">
               Create an account
             </Text>
           </Pressable>
         </Link>
+      }
+    >
+      <Stack space="lg">
+        <Controller
+          control={control}
+          name="email"
+          render={({ field: { onChange, value } }) => (
+            <Input
+              autoCapitalize="none"
+              autoComplete="email"
+              autoCorrect={false}
+              keyboardType="email-address"
+              label="Email"
+              onChangeText={onChange}
+              placeholder="you@example.com"
+              textContentType="emailAddress"
+              value={value}
+              error={errors.email?.message}
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name="password"
+          render={({ field: { onChange, value } }) => (
+            <Input
+              autoComplete="password"
+              label="Password"
+              onChangeText={onChange}
+              placeholder="Password"
+              secureTextEntry
+              textContentType="password"
+              value={value}
+              error={errors.password?.message}
+            />
+          )}
+        />
+        <AuthErrorMessage message={errors.root?.message ?? error} />
+        <Button loading={isSubmitting} onPress={handleSubmit(onSubmit)}>
+          Sign in
+        </Button>
       </Stack>
-    </Screen>
+
+      <SocialAuthButtons />
+    </AuthFormShell>
   );
 }

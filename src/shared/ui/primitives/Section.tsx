@@ -1,9 +1,9 @@
 import type { PropsWithChildren } from 'react';
 
+import type { ResponsiveValue, SpacingToken } from '@/shared/theme';
+
 import type { StackProps } from './Stack';
 import { Stack } from './Stack';
-
-import type { ResponsiveValue, SpacingToken } from '@/shared/theme';
 
 export type SectionProps = PropsWithChildren<
   StackProps & {

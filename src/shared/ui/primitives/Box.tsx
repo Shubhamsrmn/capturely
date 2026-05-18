@@ -1,11 +1,13 @@
 import type { StyleProp, ViewProps, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 
-import type { ThemeColorName } from '@/shared/theme';
-import type { RadiusToken } from '@/shared/theme';
-import type { ResponsiveValue } from '@/shared/theme';
-import type { ShadowToken } from '@/shared/theme';
-import type { SpacingToken } from '@/shared/theme';
+import type {
+  RadiusToken,
+  ResponsiveValue,
+  ShadowToken,
+  SpacingToken,
+  ThemeColorName,
+} from '@/shared/theme';
 import {
   resolveResponsiveValue,
   responsiveSpacing,

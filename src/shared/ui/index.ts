@@ -1,5 +1,6 @@
 export * from './components/Button';
 export * from './components/Card';
+export * from './components/ErrorFallback';
 export * from './components/Input';
 export * from './primitives/AdaptiveStack';
 export * from './primitives/Box';

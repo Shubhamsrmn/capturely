@@ -1,18 +1,10 @@
-import { ActivityIndicator, Pressable } from 'react-native';
 import type {
   PressableProps,
   PressableStateCallbackType,
   StyleProp,
   ViewStyle,
 } from 'react-native';
-
-import { Text } from '../../primitives/Text';
-import {
-  buttonCompoundVariants,
-  buttonVariants,
-  type ButtonSize,
-  type ButtonVariant,
-} from '../../variants/button';
+import { ActivityIndicator, Pressable } from 'react-native';
 
 import {
   getAdaptiveTouchTarget,
@@ -22,6 +14,14 @@ import {
   useTheme,
 } from '@/shared/theme';
 import { cn } from '@/shared/utils/cn';
+
+import { Text } from '../../primitives/Text';
+import {
+  buttonCompoundVariants,
+  type ButtonSize,
+  type ButtonVariant,
+  buttonVariants,
+} from '../../variants/button';
 
 export type ButtonProps = Omit<PressableProps, 'children'> & {
   children: React.ReactNode;
@@ -39,7 +39,10 @@ function resolveStyle(
 ) {
   const baseStyle = typeof style === 'function' ? style(state) : style;
 
-  return [{ opacity: state.pressed ? 0.92 : 1 }, baseStyle] as StyleProp<ViewStyle>;
+  return [
+    { opacity: state.pressed ? 0.92 : 1 },
+    baseStyle,
+  ] as StyleProp<ViewStyle>;
 }
 
 export function Button({
@@ -108,7 +111,7 @@ export function Button({
         />
       ) : typeof children === 'string' || typeof children === 'number' ? (
         <Text
-          className={textClassName}
+          {...(textClassName ? { className: textClassName } : {})}
           color={textColor}
           variant={sizeConfig.textVariant}
         >

@@ -1,7 +1,7 @@
 import { ActivityIndicator } from 'react-native';
 
-import { Screen, Stack, Text } from '@/shared/ui';
 import { useTheme } from '@/shared/theme';
+import { Screen, Stack, Text } from '@/shared/ui';
 
 export function AuthLoadingScreen() {
   const { theme } = useTheme();

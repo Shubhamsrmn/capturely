@@ -1,8 +1,12 @@
-import { Box } from '../../primitives/Box';
-import type { BoxProps } from '../../primitives/Box';
-import { cardVariants, type CardVariant } from '../../variants/card';
+import type {
+  RadiusToken,
+  ResponsiveValue,
+  SpacingToken,
+} from '@/shared/theme';
 
-import type { RadiusToken, ResponsiveValue, SpacingToken } from '@/shared/theme';
+import type { BoxProps } from '../../primitives/Box';
+import { Box } from '../../primitives/Box';
+import { type CardVariant, cardVariants } from '../../variants/card';
 
 export type CardProps = BoxProps & {
   padding?: ResponsiveValue<SpacingToken>;

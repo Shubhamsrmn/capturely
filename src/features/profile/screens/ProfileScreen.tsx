@@ -1,8 +1,8 @@
-import { useAuth } from '@/features/auth/hooks/useAuth';
+import { useAuth } from '@/features/auth';
 import { Button, Card, Screen, Stack, Text } from '@/shared/ui';
 
 export function ProfileScreen() {
-  const { signOut, user } = useAuth();
+  const { isGuest, signOut, user } = useAuth();
 
   return (
     <Screen>
@@ -11,9 +11,16 @@ export function ProfileScreen() {
         <Card variant="elevated">
           <Stack space="xs">
             <Text color="secondary" variant="caption">
-              SIGNED IN AS
+              {isGuest ? 'GUEST SESSION' : 'SIGNED IN AS'}
             </Text>
-            <Text>{user?.email}</Text>
+            <Text>
+              {user?.kind === 'authenticated' ? user.email : user?.displayName}
+            </Text>
+            {isGuest ? (
+              <Text color="secondary" variant="bodySmall">
+                Guest data stays local until you upgrade to an account.
+              </Text>
+            ) : null}
           </Stack>
         </Card>
         <Button onPress={signOut} variant="secondary">

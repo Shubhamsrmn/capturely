@@ -1,9 +1,6 @@
 import { forwardRef } from 'react';
-import { TextInput, View } from 'react-native';
 import type { StyleProp, TextInputProps, TextStyle } from 'react-native';
-
-import { Text } from '../../primitives/Text';
-import { inputVariants } from '../../variants/input';
+import { TextInput, View } from 'react-native';
 
 import {
   getAdaptiveTouchTarget,
@@ -16,12 +13,15 @@ import {
 } from '@/shared/theme';
 import { cn } from '@/shared/utils/cn';
 
+import { Text } from '../../primitives/Text';
+import { inputVariants } from '../../variants/input';
+
 export type InputProps = TextInputProps & {
-  containerClassName?: string;
-  error?: string;
-  helperText?: string;
-  inputClassName?: string;
-  label?: string;
+  containerClassName?: string | undefined;
+  error?: string | undefined;
+  helperText?: string | undefined;
+  inputClassName?: string | undefined;
+  label?: string | undefined;
 };
 
 export const Input = forwardRef<TextInput, InputProps>(function Input(
@@ -61,22 +61,26 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
         ref={ref}
         selectionColor={theme.colors.accent}
         maxFontSizeMultiplier={maxFontMultipliers.body}
-        style={[
-          typographyStyle,
-          {
-            minHeight: multiline ? getAdaptiveTouchTarget('lg', metrics) * 2 : getAdaptiveTouchTarget('md', metrics),
-            paddingHorizontal: responsiveSpacing(
-              resolveResponsiveValue(sizeConfig.paddingX, metrics) ?? 'md',
-              metrics,
-            ),
-            paddingVertical: responsiveSpacing(
-              resolveResponsiveValue(sizeConfig.paddingY, metrics) ?? 'sm',
-              metrics,
-            ),
-          },
-          multiline ? ({ textAlignVertical: 'top' } as TextStyle) : undefined,
-          style,
-        ] as StyleProp<TextStyle>}
+        style={
+          [
+            typographyStyle,
+            {
+              minHeight: multiline
+                ? getAdaptiveTouchTarget('lg', metrics) * 2
+                : getAdaptiveTouchTarget('md', metrics),
+              paddingHorizontal: responsiveSpacing(
+                resolveResponsiveValue(sizeConfig.paddingX, metrics) ?? 'md',
+                metrics,
+              ),
+              paddingVertical: responsiveSpacing(
+                resolveResponsiveValue(sizeConfig.paddingY, metrics) ?? 'sm',
+                metrics,
+              ),
+            },
+            multiline ? ({ textAlignVertical: 'top' } as TextStyle) : undefined,
+            style,
+          ] as StyleProp<TextStyle>
+        }
         className={cn(
           'w-full rounded-lg border bg-input text-primary',
           hasError ? inputVariants.state.error : inputVariants.state.enabled,

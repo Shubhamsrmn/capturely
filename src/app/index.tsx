@@ -1,16 +1,13 @@
 import { Redirect } from 'expo-router';
 
-import { AuthLoadingScreen } from '@/features/auth/components/AuthLoadingScreen';
-import { useAuth } from '@/features/auth/hooks/useAuth';
+import { AuthLoadingScreen, useAuth } from '@/features/auth';
 
 export default function IndexRoute() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isLoading, session } = useAuth();
 
   if (isLoading) {
     return <AuthLoadingScreen />;
   }
 
-  return (
-    <Redirect href={isAuthenticated ? '/(app)/(tabs)' : '/(auth)/login'} />
-  );
+  return <Redirect href={session ? '/(app)/(tabs)' : '/(auth)/login'} />;
 }

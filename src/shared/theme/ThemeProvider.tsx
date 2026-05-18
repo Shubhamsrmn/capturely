@@ -1,27 +1,24 @@
 import { StatusBar } from 'expo-status-bar';
 import { vars } from 'nativewind';
-import {
-  PropsWithChildren,
-  createContext,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react';
+import type { PropsWithChildren } from 'react';
+import { createContext, useCallback, useMemo } from 'react';
 import { useColorScheme, View } from 'react-native';
 
 import { useAccessibilityPreferences } from '@/shared/hooks';
+import { useThemeStore } from '@/stores';
 
-import { createThemeVariables } from './tokens/colors';
 import { darkTheme } from './themes/dark';
 import { lightTheme } from './themes/light';
-import type { ResolvedThemeMode, ThemeContextValue, ThemeMode } from './types';
+import { createThemeVariables } from './tokens/colors';
+import type { ResolvedThemeMode, ThemeContextValue } from './types';
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: PropsWithChildren) {
   const systemColorScheme = useColorScheme();
   const accessibility = useAccessibilityPreferences();
-  const [mode, setMode] = useState<ThemeMode>('system');
+  const mode = useThemeStore((state) => state.mode);
+  const setMode = useThemeStore((state) => state.setMode);
 
   const resolvedMode: ResolvedThemeMode =
     mode === 'system'
@@ -33,13 +30,10 @@ export function ThemeProvider({ children }: PropsWithChildren) {
   const theme = resolvedMode === 'dark' ? darkTheme : lightTheme;
 
   const toggleMode = useCallback(() => {
-    setMode((currentMode) => {
-      const activeMode =
-        currentMode === 'system' ? resolvedMode : currentMode;
+    const activeMode = mode === 'system' ? resolvedMode : mode;
 
-      return activeMode === 'dark' ? 'light' : 'dark';
-    });
-  }, [resolvedMode]);
+    setMode(activeMode === 'dark' ? 'light' : 'dark');
+  }, [mode, resolvedMode, setMode]);
 
   const value = useMemo<ThemeContextValue>(
     () => ({
@@ -51,7 +45,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
       theme,
       toggleMode,
     }),
-    [accessibility, mode, resolvedMode, theme, toggleMode],
+    [accessibility, mode, resolvedMode, setMode, theme, toggleMode],
   );
 
   return (

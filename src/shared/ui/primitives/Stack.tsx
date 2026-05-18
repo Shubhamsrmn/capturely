@@ -1,8 +1,8 @@
-import type { BoxProps } from './Box';
-import { Box } from './Box';
-
 import type { ResponsiveValue, SpacingToken } from '@/shared/theme';
 import { resolveResponsiveValue, useResponsiveMetrics } from '@/shared/theme';
+
+import type { BoxProps } from './Box';
+import { Box } from './Box';
 
 export type StackProps = Omit<BoxProps, 'gap' | 'row'> & {
   direction?: ResponsiveValue<'column' | 'row'>;
