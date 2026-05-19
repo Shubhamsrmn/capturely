@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { MMKV } from 'react-native-mmkv';
 import type { z } from 'zod';
 
@@ -18,6 +19,28 @@ function createMemoryStorage(): StorageAdapter {
 }
 
 function createAppStorage(): StorageAdapter {
+  if (Platform.OS === 'web') {
+    return {
+      delete: (key) => {
+        try {
+          localStorage.removeItem(key);
+        } catch {}
+      },
+      getString: (key) => {
+        try {
+          return localStorage.getItem(key) ?? undefined;
+        } catch {
+          return undefined;
+        }
+      },
+      set: (key, value) => {
+        try {
+          localStorage.setItem(key, String(value));
+        } catch {}
+      },
+    };
+  }
+
   try {
     return new MMKV({
       id: 'capturely.app',
