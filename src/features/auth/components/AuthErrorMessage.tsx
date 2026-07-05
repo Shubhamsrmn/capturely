@@ -1,4 +1,4 @@
-import { Text } from '@/shared/ui';
+import { Text } from '@/components';
 
 type AuthErrorMessageProps = {
   message?: string | null;

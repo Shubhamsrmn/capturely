@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { apiClient } from '@/core';
+import { apiClient } from '@/lib';
 
 import {
   AuthResponseDtoSchema,

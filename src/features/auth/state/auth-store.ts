@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { queryClient, registerTokenProvider } from '@/core';
+import { queryClient, registerTokenProvider } from '@/lib';
 
 import {
   clearStoredAuthSession,

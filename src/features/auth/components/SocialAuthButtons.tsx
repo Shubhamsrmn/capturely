@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 
-import { Button, Stack } from '@/shared/ui';
+import { Button, Stack } from '@/components';
 
 import { useAppleSignIn } from '../hooks/useAppleSignIn';
 import { useAuth } from '../hooks/useAuth';

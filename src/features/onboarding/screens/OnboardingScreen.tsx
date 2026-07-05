@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 
-import { Button, Card, Screen, Stack, Text } from '@/shared/ui';
+import { Button, Card, Screen, Stack, Text } from '@/components';
 
 export function OnboardingScreen() {
   return (

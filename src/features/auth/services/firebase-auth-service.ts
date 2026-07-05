@@ -14,7 +14,7 @@ import {
 } from 'firebase/auth';
 import { Platform } from 'react-native';
 
-import { getFirebaseAuth } from '@/core';
+import { getFirebaseAuth } from '@/lib';
 
 import type {
   AuthenticatedSession,

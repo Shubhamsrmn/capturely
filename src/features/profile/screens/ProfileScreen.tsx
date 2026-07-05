@@ -1,5 +1,5 @@
+import { Button, Card, Screen, Stack, Text } from '@/components';
 import { useAuth } from '@/features/auth';
-import { Button, Card, Screen, Stack, Text } from '@/shared/ui';
 
 export function ProfileScreen() {
   const { isGuest, signOut, user } = useAuth();

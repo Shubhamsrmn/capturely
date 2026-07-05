@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from 'react';
 
 import { AuthProvider } from '@/features/auth';
-import { AppBootstrap, ThemeProvider } from '@/shared/theme';
+import { AppBootstrap, ThemeProvider } from '@/theme';
 
 import { QueryProvider } from './QueryProvider';
 

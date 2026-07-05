@@ -2,7 +2,7 @@ import { Link, router } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
 import { Pressable } from 'react-native';
 
-import { Button, Input, Stack, Text } from '@/shared/ui';
+import { Button, Input, Stack, Text } from '@/components';
 
 import { AuthErrorMessage } from '../components/AuthErrorMessage';
 import { AuthFormShell } from '../components/AuthFormShell';

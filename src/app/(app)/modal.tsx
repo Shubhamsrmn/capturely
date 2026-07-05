@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 
-import { Button, Screen, Stack, Text } from '@/shared/ui';
+import { Button, Screen, Stack, Text } from '@/components';
 
 export default function ModalRoute() {
   return (

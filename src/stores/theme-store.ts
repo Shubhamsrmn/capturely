@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { create } from 'zustand';
 
-import { getStorageItem, setStorageItem } from '@/core';
-import type { ThemeMode } from '@/shared/theme';
+import { getStorageItem, setStorageItem } from '@/lib';
+import type { ThemeMode } from '@/theme';
 
 const THEME_MODE_KEY = 'preferences.themeMode';
 const ThemeModeSchema = z.enum(['light', 'dark', 'system']);

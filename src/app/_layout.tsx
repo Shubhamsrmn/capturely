@@ -3,7 +3,7 @@ import '../../global.css';
 import { Slot } from 'expo-router';
 
 import { AppProviders } from '@/providers';
-export { RouteErrorBoundary as ErrorBoundary } from '@/shared/ui';
+export { ErrorBoundary } from '@/components';
 
 export default function RootLayout() {
   return (

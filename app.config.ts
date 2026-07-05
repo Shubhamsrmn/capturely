@@ -1,6 +1,6 @@
 import type { ExpoConfig } from 'expo/config';
 
-const config: ExpoConfig = {
+const config = {
   name: 'Capturely',
 
   slug: 'capturely',
@@ -29,6 +29,8 @@ const config: ExpoConfig = {
 
   ios: {
     bundleIdentifier: 'online.shubhamsrmn.capturely',
+
+    developmentTeam: '979DH3C495',
 
     supportsTablet: true,
 
@@ -95,4 +97,4 @@ const config: ExpoConfig = {
   ],
 };
 
-export default config;
+export default config as ExpoConfig;

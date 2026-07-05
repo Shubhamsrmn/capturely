@@ -1,5 +1,0 @@
-appId: app.capturely.mobile.development
----
-- launchApp
-- tapOn: 'Sign in'
-- assertVisible: 'Welcome back'

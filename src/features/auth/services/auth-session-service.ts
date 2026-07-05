@@ -5,7 +5,7 @@ import {
   getStorageItem,
   setSecureItem,
   setStorageItem,
-} from '@/core';
+} from '@/lib';
 
 import {
   AuthenticatedSessionSchema,

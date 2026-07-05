@@ -1,22 +1,18 @@
 import { Tabs } from 'expo-router';
 
-import {
-  fontFamilies,
-  getAdaptiveTouchTarget,
-  resolveTypography,
-  responsiveSpacing,
-  useResponsiveMetrics,
-  useTheme,
-} from '@/shared/theme';
+import { fontFamilies, useTheme } from '@/theme';
 
 export default function TabsLayout() {
   const { theme } = useTheme();
-  const metrics = useResponsiveMetrics();
+
   const headerTitleStyle = {
-    ...resolveTypography('body', metrics),
     fontFamily: fontFamilies.semibold,
+    fontSize: 16,
   };
-  const tabLabelStyle = resolveTypography('caption', metrics);
+  const tabLabelStyle = {
+    fontFamily: fontFamilies.medium,
+    fontSize: 12,
+  };
 
   return (
     <Tabs
@@ -36,9 +32,9 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: theme.colors.card,
           borderTopColor: theme.colors.border,
-          minHeight: getAdaptiveTouchTarget('lg', metrics),
-          paddingBottom: responsiveSpacing('xs', metrics),
-          paddingTop: responsiveSpacing('xxs', metrics),
+          minHeight: 52,
+          paddingBottom: 8,
+          paddingTop: 4,
         },
       }}
     >

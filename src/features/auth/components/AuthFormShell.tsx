@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
 
-import { Card, Screen, Stack, Text } from '@/shared/ui';
+import { Card, Screen, Stack, Text } from '@/components';
 
 type AuthFormShellProps = PropsWithChildren<{
   footer: React.ReactNode;

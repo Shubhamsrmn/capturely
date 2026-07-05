@@ -1,8 +1,8 @@
 import { Redirect, Stack } from 'expo-router';
 
 import { AuthLoadingScreen, useAuth } from '@/features/auth';
-import { useTheme } from '@/shared/theme';
-export { RouteErrorBoundary as ErrorBoundary } from '@/shared/ui';
+import { useTheme } from '@/theme';
+export { ErrorBoundary } from '@/components';
 
 export default function AuthLayout() {
   const { isLoading, session } = useAuth();
