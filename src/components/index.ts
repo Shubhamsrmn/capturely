@@ -5,6 +5,7 @@ export * from './Card';
 export * from './Container';
 export * from './ErrorBoundary';
 export * from './Input';
+export * from './Loading';
 export * from './ResponsiveScreen';
 export * from './Screen';
 export * from './Section';

@@ -1,54 +1,104 @@
-import { Button, Card, Screen, Stack, Text } from '@/components';
-import type { ThemeMode } from '@/theme';
-import { useTheme } from '@/theme';
+import React from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-const themeOptions: ThemeMode[] = ['light', 'dark', 'system'];
+import { Stack } from '@/components';
 
 export function SettingsScreen() {
-  const { mode, resolvedMode, setMode } = useTheme();
-
   return (
-    <Screen scroll>
-      <Stack space="xl">
-        <Stack space="xs">
-          <Text variant="h1">Settings</Text>
-          <Text color="secondary">
-            Theme mode can be overridden manually or follow the device setting.
-          </Text>
+    <SafeAreaView style={styles.container}>
+      {/* Header Bar */}
+      <View style={styles.header}>
+        <Text style={styles.logoTitle}>Settings</Text>
+      </View>
+
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <Stack space="lg">
+          {/* About Section */}
+          <View style={styles.card}>
+            <Text style={styles.label}>About</Text>
+            <Text style={styles.description}>
+              Capturely is a high-performance utility designed to help you instantly extract, edit,
+              save, and search text from your screenshots and camera images. Everything is processed
+              locally on your device.
+            </Text>
+          </View>
+
+          {/* Privacy Section */}
+          <View style={styles.card}>
+            <Text style={styles.label}>Privacy</Text>
+            <Text style={styles.description}>
+              Your privacy is paramount. Capturely does not use cloud sync, remote processing, or
+              external servers for analytics. All images, text, and metadata are processed and saved
+              directly on-device in secure local storage.
+            </Text>
+          </View>
+
+          {/* Feedback Section */}
+          <View style={styles.card}>
+            <Text style={styles.label}>Feedback</Text>
+            <Text style={styles.description}>
+              We are constantly refining Capturely. For feature requests, bug reports, or general inquiries,
+              feel free to contact us at support@capturely.app.
+            </Text>
+          </View>
+
+          {/* Version Section */}
+          <View style={styles.card}>
+            <Text style={styles.label}>Version</Text>
+            <Text style={styles.versionValue}>1.0.0</Text>
+          </View>
         </Stack>
-
-        <Card variant="elevated">
-          <Stack space="lg">
-            <Stack direction="row" space="sm" wrap>
-              {themeOptions.map((option) => (
-                <Button
-                  key={option}
-                  fullWidth={false}
-                  onPress={() => setMode(option)}
-                  size="sm"
-                  variant={mode === option ? 'primary' : 'secondary'}
-                >
-                  {option.charAt(0).toUpperCase() + option.slice(1)}
-                </Button>
-              ))}
-            </Stack>
-            <Text color="secondary" variant="bodySmall">
-              Active theme: {resolvedMode}
-            </Text>
-          </Stack>
-        </Card>
-
-        <Card>
-          <Stack space="sm">
-            <Text variant="h3">How to extend this later</Text>
-            <Text color="secondary" variant="bodySmall">
-              Add new semantic tokens to the shared theme layer first, then
-              expose them through primitives or component variants instead of
-              styling feature screens ad hoc.
-            </Text>
-          </Stack>
-        </Card>
-      </Stack>
-    </Screen>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#030712',
+  },
+  header: {
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#111827',
+    alignItems: 'center',
+  },
+  logoTitle: {
+    color: '#F3F4F6',
+    fontSize: 18,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+  },
+  scrollContent: {
+    padding: 20,
+    paddingBottom: 40,
+  },
+  card: {
+    backgroundColor: '#111827',
+    borderWidth: 1,
+    borderColor: '#1F2937',
+    borderRadius: 16,
+    padding: 16,
+  },
+  label: {
+    color: '#9CA3AF',
+    fontSize: 12,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    marginBottom: 8,
+  },
+  description: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  versionValue: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+});

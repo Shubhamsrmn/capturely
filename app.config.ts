@@ -79,7 +79,14 @@ const config = {
     'expo-secure-store',
     'expo-apple-authentication',
     'expo-web-browser',
-
+    [
+      'expo-build-properties',
+      {
+        ios: {
+          deploymentTarget: '16.4',
+        },
+      },
+    ],
     [
       'expo-splash-screen',
       {
